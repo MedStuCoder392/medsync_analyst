@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSync: Med Interaction Analyst</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <h2>Medication Interaction Analyst</h2>
+        <p class="subtitle">Search FDA adverse event records</p>
+        
+        <form action="/check" method="POST">
+            <div class="input-group">
+                <input type="text" name="drug1" placeholder="First medication (e.g., Aspirin)" list="drug-suggestions" autocomplete="off" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" name="drug2" placeholder="Second medication (e.g., Warfarin)" list="drug-suggestions" autocomplete="off" required>
+            </div>
+            
+            <button type="submit">Analyze Interaction</button>
+        </form>
+
+        <datalist id="drug-suggestions"></datalist>
+
+        {% if reactions %}
+            <div class="result-box">
+                <h3>Reported Events for {{ d1 }} & {{ d2 }}:</h3>
+                <ul>
+                    {% for reaction in reactions %}
+                        <li>{{ reaction }}</li>
+                    {% endfor %}
+                </ul>
+                
+                <div class="disclaimer">
+                    <strong>Disclaimer:</strong> This tool aggregates voluntary, unverified FDA data. It is for educational purposes only. Do not make clinical decisions based on this output. Consult a medical professional.
+                </div>
+            </div>
+
+        {% elif error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // JavaScript for Autocomplete functionality
+        document.querySelectorAll('input[list="drug-suggestions"]').forEach(input => {
+            input.addEventListener('input', async function() {
+                // Don't search until the user types at least 2 characters
+                if (this.value.length < 2) return;
+
+                try {
+                    const response = await fetch(`/autocomplete?q=${this.value}`);
+                    const suggestions = await response.json();
+                    const list = document.getElementById('drug-suggestions');
+                    
+                    // Clear previous suggestions
+                    list.innerHTML = '';
+                    
+                    // Add new suggestions as options
+                    suggestions.forEach(drug => {
+                        const opt = document.createElement('option');
+                        opt.value = drug;
+                        list.appendChild(opt);
+                    });
+                } catch (err) {
+                    console.error("Autocomplete error:", err);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

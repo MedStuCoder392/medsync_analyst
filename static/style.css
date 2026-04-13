@@ -1,0 +1,161 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #f8fafc; /* Very light clinical gray */
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- The Main App Card --- */
+.app-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* --- Form Elements --- */
+.input-group {
+    margin-bottom: 1.25rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+}
+
+button:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* --- Results Section --- */
+.result-box {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    background-color: #fff1f2; /* Light red/rose */
+    border-left: 4px solid #f43f5e;
+    border-radius: 12px;
+    animation: slideUp 0.5s ease-out;
+}
+
+.result-box h3 {
+    color: #9f1239;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.result-box ul {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.result-box li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: #4c0519;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.result-box li::before {
+    content: "•";
+    color: #f43f5e;
+    font-weight: bold;
+    position: absolute;
+    left: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* --- Status Messages --- */
+.error-message {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.disclaimer {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    line-height: 1.6;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.25rem;
+}
+
+/* --- Animations --- */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
